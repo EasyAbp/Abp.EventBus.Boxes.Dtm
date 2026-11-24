@@ -103,7 +103,8 @@ public class FakeDtmMessageManager : IDtmMessageManager, ITransientDependency
     {
         var connectionString = await ConnectionStringResolver.ResolveAsync(targetDbContextType);
 
-        var databaseApiKey = $"{targetDbContextType.FullName}_{connectionString}";
+        // Same key as ABP 11 UnitOfWorkDbContextProvider / UnitOfWorkMongoDbContextProvider.GetDatabaseApiKey.
+        var databaseApiKey = $"{targetDbContextType.FullName}_{(connectionString ?? string.Empty).ToSha256()}";
 
         var databaseApi = UnitOfWorkManager.Current.FindDatabaseApi(databaseApiKey);
 
